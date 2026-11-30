@@ -47,7 +47,7 @@ async function processQueue(repository: SessionRepository, onProgress: (progress
           sourceLanguageCode: apiLanguageCodeFor(message.originalLanguageCode), targetLanguageCode,
           session: { product: latest.value.item.product, quantity: latest.value.item.quantity, unit: latest.value.item.unit, startingPrice: latest.value.startingPrice ? { amount: latest.value.startingPrice.amount, source: latest.value.startingPrice.source } : null },
           recentMessages: latest.value.messages.filter((entry) => entry.sequence < message.sequence).slice(-6).map((entry) => ({ speaker: entry.speaker, text: entry.originalText, languageCode: apiLanguageCodeFor(entry.originalLanguageCode) })),
-        })
+        }, latest.value.id)
         await repository.applyMessageSyncResult(item.sessionId, item.messageId, { translation: response.translation, analysis: response.analysis })
         if (shouldStopSync(response.translation.errorCode) || shouldStopSync(response.analysis.errorCode)) rateLimited = true
       } catch (error) {

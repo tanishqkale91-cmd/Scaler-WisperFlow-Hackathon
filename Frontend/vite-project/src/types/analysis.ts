@@ -46,10 +46,10 @@ export interface MessageAiPatch {
 }
 
 export interface HealthResponse {
-  status: 'ok'
-  mode: AIProviderName
-  translateModel: string
-  chatModel: string
+  status: 'ok' | 'healthy'
+  mode: AIProviderName | null
+  translateModel: string | null
+  chatModel: string | null
 }
 
 export interface AnalyzeMessageRequest {
@@ -69,7 +69,7 @@ export interface AnalyzeMessageRequest {
 
 export interface AnalyzeMessageResponse {
   messageId: string
-  mode: AIProviderName
+  mode: AIProviderName | null
   translation: Omit<MessageTranslation, 'status'> & { status: Exclude<TranslationStatus, 'pending'> }
   analysis: Omit<MessageAnalysis, 'status'> & { status: Exclude<AnalysisStatus, 'pending'> }
 }
@@ -81,7 +81,7 @@ export interface TranslateTextRequest {
 }
 
 export interface TranslateTextResponse {
-  mode: AIProviderName
+  mode: AIProviderName | null
   items: { id: string; status: 'done' | 'not_needed' | 'failed'; text: string | null; simulated: boolean; provider: AIProviderName | null; errorCode: string | null }[]
 }
 import type { ApiLanguageCode } from '../config/languages'
