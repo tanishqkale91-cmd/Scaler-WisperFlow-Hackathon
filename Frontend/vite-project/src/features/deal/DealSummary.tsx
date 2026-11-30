@@ -52,8 +52,8 @@ function TermSummaryRow({ deal, field, label, englishLabel, notSpecified, langua
   return <div className="deal-summary-row"><dt>{label}<small>{englishLabel}</small></dt><dd>
     <span lang={useTranslation ? language : term.languageCode}>{value}</span>
     {useTranslation && translation.provider && <span className="deal-provider-badge">{translation.simulated ? 'Demo (simulated)' : translation.provider === 'sarvam' ? 'Sarvam AI' : 'AI'}</span>}
-    {!useTranslation && translation?.status === 'failed' && <span className="term-translation-error">{translation.errorCode === 'offline' ? 'Needs internet' : translation.errorCode === 'demo_phrase_unknown' ? 'Demo mode can only translate a few sample phrases. Try one of the sample phrases.' : labels.notTranslated}</span>}
+    {!useTranslation && translation?.status === 'failed' && <span className="term-translation-error">{translation.errorCode === 'offline' ? 'Needs internet' : translation.errorCode === 'demo_phrase_unknown' ? 'Demo mode can only translate a few sample phrases. Try one of the sample phrases.' : translation.errorCode === 'translation_unavailable' ? 'Translating deal terms is not available with this AI server yet.' : labels.notTranslated}</span>}
     {translation?.status === 'pending' && <span className="term-translation-error">Translating…</span>}
-    {translation?.status === 'failed' && translation.errorCode !== 'demo_phrase_unknown' && onRetryTranslation && <button type="button" className="term-translate-retry" onClick={() => onRetryTranslation(field)}>Retry translation</button>}
+    {translation?.status === 'failed' && !['demo_phrase_unknown', 'translation_unavailable'].includes(translation.errorCode ?? '') && onRetryTranslation && <button type="button" className="term-translate-retry" onClick={() => onRetryTranslation(field)}>Retry translation</button>}
   </dd></div>
 }

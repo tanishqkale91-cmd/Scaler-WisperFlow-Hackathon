@@ -20,5 +20,5 @@ export async function requestMessageAnalysis(session: NegotiationSession, messag
       startingPrice: session.startingPrice ? { amount: session.startingPrice.amount, source: session.startingPrice.source } : null,
     },
     recentMessages,
-  })
+  }, session.id)
 }

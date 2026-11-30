@@ -135,7 +135,7 @@ export function NegotiationWorkspace() {
           <h1 id="workspace-title">Conversation</h1>
           <p>{sessionName} · {activeSession.item.product}</p>
         </header>
-        <AiHealthBanner state={aiHealth.state} onRetry={aiHealth.retry} />
+        <AiHealthBanner state={aiHealth.state} health={aiHealth.health} onRetry={aiHealth.retry} />
         <SessionControls status={activeSession.status} activeSpeaker={speaker} buyerName={activeSession.buyer.name} sellerName={activeSession.seller.name} hasDeal={Boolean(activeSession.deal)} busy={controlBusy}
           onSpeaker={(nextSpeaker) => persistState({ activeSpeaker: nextSpeaker })}
           onPause={() => persistState({ status: 'paused' })}
