@@ -1,0 +1,13 @@
+{
+  "name": "BHASHINI Negotiation Engine",
+  "short_name": "BHASHINI",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f5f7f4",
+  "description": "A prototype to help buyers and sellers communicate across languages.",
+  "icons": [
+    { "src": "/icons/bhashini.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
